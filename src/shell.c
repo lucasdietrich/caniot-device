@@ -16,6 +16,8 @@
 #include "utils/hexdump.h"
 #include "watchdog.h"
 
+#include "class/class.h"
+
 #include <stdint.h>
 #include <stdio.h>
 
@@ -238,6 +240,31 @@ void shell_process(void)
             break;
 #endif /* CONFIG_DIAG_RESET_CONTEXT_RUNTIME */
 #endif /* CONFIG_DIAG */
+
+#if CONFIG_CLASS0_ENABLED
+        case 'v':
+        case 'V':
+            // detector 1
+            bsp_descr_gpio_set_direction(BSP_IN1, GPIO_OUTPUT);
+            bsp_descr_gpio_toggle(BSP_IN1);
+            break;
+        case 'b':
+        case 'B':
+            // detector 2
+            bsp_descr_gpio_set_direction(BSP_IN2, GPIO_OUTPUT);
+            bsp_descr_gpio_toggle(BSP_IN2);
+            break;
+        case 'n':
+        case 'N':
+            bsp_descr_gpio_set_direction(BSP_IN3, GPIO_OUTPUT);
+            bsp_descr_gpio_toggle(BSP_IN3);
+            break;
+        case ',':
+            // sabotage
+            bsp_descr_gpio_set_direction(BSP_IN4, GPIO_OUTPUT);
+            bsp_descr_gpio_toggle(BSP_IN4);
+            break;
+#endif // CONFIG_CLASS0_ENABLED
         default:
             break;
         }

@@ -330,7 +330,7 @@ void bsp_descr_gpio_set_direction(pin_descr_t descr, uint8_t direction)
     ret = get_pin_from_descr(descr, &pin);
 
     if (ret == 0) {
-        return bsp_pin_set_direction(&pin, direction);
+        bsp_pin_set_direction(&pin, direction);
     }
 }
 
