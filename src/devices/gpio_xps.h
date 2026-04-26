@@ -18,7 +18,7 @@ struct xps_context {
     uint8_t reset_state : 1;
 
 #if CONFIG_GPIO_PULSE_SUPPORT
-    struct pulse_event *pev;
+    struct pulse_event pev;
 #endif /* CONFIG_GPIO_PULSE_SUPPORT */
 };
 

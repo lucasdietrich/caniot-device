@@ -41,32 +41,26 @@ int command_xps(struct xps_context *xpsc,
 #if CONFIG_GPIO_PULSE_SUPPORT
     case CANIOT_XPS_PULSE_ON:
     case CANIOT_XPS_PULSE_OFF:
-        /* If a pulse is already active on this pin, cancel it
-         * without setting the pin to its reset state. Then
-         * trigger a new pulse.
-         */
-        pulse_cancel(xpsc->pev, false);
-        xpsc->pev =
-            pulse_trigger(xpsc->descr, cmd == CANIOT_XPS_PULSE_ON, duration_ms, NULL);
+        pulse_trigger(xpsc->descr, cmd == CANIOT_XPS_PULSE_ON, duration_ms, &xpsc->pev);
 
         LOG_DBG("XPS: descr=%u pev=%p rest=%u cmd=%u dur=%lu",
                 xpsc->descr,
-                xpsc->pev,
+                &xpsc->pev,
                 xpsc->reset_state,
                 cmd,
                 duration_ms);
         break;
     case CANIOT_XPS_PULSE_CANCEL:
-        pulse_cancel(xpsc->pev, true);
+        pulse_cancel(&xpsc->pev, false);
         break;
 #endif
 
     case CANIOT_XPS_RESET:
 #if CONFIG_GPIO_PULSE_SUPPORT
-        pulse_cancel(xpsc->pev, true);
-        xpsc->pev = NULL;
-#endif
+        pulse_cancel(&xpsc->pev, true);
+#else
         bsp_descr_gpio_output_write(xpsc->descr, xpsc->reset_state);
+#endif
     default:
         break;
     }

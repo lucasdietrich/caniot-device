@@ -28,10 +28,6 @@ struct pulse_event {
     /* Tells wether the pulse is active or not */
     uint8_t scheduled : 1;
 
-    /* Tells wether the pulse context has been allocated using the
-     * pulse allocator or not */
-    uint8_t _iallocated : 1;
-
     /* GPIO descriptor */
     pin_descr_t descr;
 };
@@ -42,27 +38,23 @@ struct pulse_event {
 void pulse_init(void);
 
 /**
- * @brief Trigger a pulse on an output
- *
- * @warning If a pulse is already pending on the pin, it WON'T be CANCELLED, so bot pulses
- * will be processed simultaneously. If you don't want this behavior, you should
- * call pulse_cancel() before calling pulse_trigger().
+ * @brief Trigger a pulse on an output, canceling any previous pulse if still active.
  *
  * @param output RL1, RL2, OC1, OC2
  * @param state true, false
  * @param duration_ms Duration of the pulse in ms
- * @param pe Pointer to a pulse_event struct. If NULL, a new one will be allocated
+ * @param pe Pointer to a pulse_event struct.
  */
-struct pulse_event *pulse_trigger(pin_descr_t descr,
-                                  bool state,
-                                  uint32_t duration_ms,
-                                  struct pulse_event *ev);
+void pulse_trigger(pin_descr_t descr,
+                   bool state,
+                   uint32_t duration_ms,
+                   struct pulse_event *ev);
 
 /**
- * @brief Cancel a pulse being process and set pin state to state value
+ * @brief Cancel a pulse being process
  *
  * @param output RL1, RL2, OC1, OC2
- * @param state true, false
+ * @param state true, false, if true, the pin will be set to its reset state, otherwise it will keep its current state
  */
 void pulse_cancel(struct pulse_event *ev, bool do_reset_state);
 
